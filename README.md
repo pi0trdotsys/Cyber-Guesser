@@ -30,11 +30,11 @@ Each round shows you a real code snippet. Pick the correct answer before time ru
 ## Tech stack
 
 - React + TypeScript
-- Vite — web build
-- TanStack Router — routing
-- Tailwind CSS — styling
-- Capacitor — Android wrapper
-- prism-react-renderer — syntax highlighting
+- Vite - web build
+- TanStack Router - routing
+- Tailwind CSS - styling
+- Capacitor - Android wrapper
+- prism-react-renderer - syntax highlighting
 
 ## Getting started
 
@@ -64,4 +64,4 @@ Active
 
 ## License
 
-MIT — see [LICENSE](LICENSE). © 2026 Piotr Rosiński.
+MIT - see [LICENSE](LICENSE). © 2026 Piotr Rosiński.
