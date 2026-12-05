@@ -25,7 +25,9 @@ export function useSound() {
   const getCtx = useCallback(() => {
     if (typeof window === "undefined") return null;
     if (!ctxRef.current) {
-      const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      const AC =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;
       ctxRef.current = new AC();
     }
@@ -40,7 +42,10 @@ export function useSound() {
       if (ctx.state === "suspended") ctx.resume();
 
       const now = ctx.currentTime;
-      const tones: Record<SoundName, { freq: number; dur: number; type: OscillatorType; sweep?: number; gain?: number }> = {
+      const tones: Record<
+        SoundName,
+        { freq: number; dur: number; type: OscillatorType; sweep?: number; gain?: number }
+      > = {
         pick: { freq: 520, dur: 0.06, type: "square", gain: 0.05 },
         correct: { freq: 660, dur: 0.22, type: "triangle", sweep: 1320, gain: 0.08 },
         wrong: { freq: 200, dur: 0.3, type: "sawtooth", sweep: 80, gain: 0.07 },
