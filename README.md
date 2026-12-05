@@ -1,4 +1,10 @@
-# 🎮 Cyber Guesser
+# Cyber Guesser
+
+**Fast-paced coding quiz: read a snippet, predict the result · Szybki quiz programistyczny: przeczytaj kod, przewidź wynik**
+
+[![License](https://img.shields.io/github/license/pi0trdotsys/Cyber-Guesser)](LICENSE)
+[![CI](https://github.com/pi0trdotsys/Cyber-Guesser/actions/workflows/ci.yml/badge.svg)](https://github.com/pi0trdotsys/Cyber-Guesser/actions/workflows/ci.yml)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 
 A fast-paced coding quiz game for developers. Read a code snippet, predict what it does, beat the 30-second timer.
 
@@ -11,18 +17,15 @@ Built with React, TypeScript, and Capacitor - runs in the browser and as a nativ
 <img width="340" alt="Correct answer" src="https://github.com/user-attachments/assets/87b25409-6810-4edf-b68b-7e9aeca42789" />
 <img width="340" alt="Game over" src="https://github.com/user-attachments/assets/5fbd8fd3-26b5-4d65-b33c-d9cc307c8dfd" />
 
-## How it works
+## Features
 
 Each round shows you a real code snippet. Pick the correct answer before time runs out. Stay on a streak to multiply your score. Use hints if you're stuck - but they cost you 50 points.
 
 - **7 rounds** per session
-- **30 seconds** per round  
+- **30 seconds** per round
 - **3 difficulty levels** - Easy, Medium, Hard
 - **120+ questions** across 11 languages
-
-## Languages covered
-
-JavaScript · TypeScript · Python · C · C++ · SQL · Bash · CSS · HTML · Assembly · VHDL
+- Languages covered: JavaScript · TypeScript · Python · C · C++ · SQL · Bash · CSS · HTML · Assembly · VHDL
 
 ## Tech stack
 
@@ -33,14 +36,18 @@ JavaScript · TypeScript · Python · C · C++ · SQL · Bash · CSS · HTML · 
 - Capacitor — Android wrapper
 - prism-react-renderer — syntax highlighting
 
-## Running locally
+## Getting started
+
+An Android debug APK is attached to the [releases page](https://github.com/pi0trdotsys/Cyber-Guesser/releases) (`v0.1.0-beta`).
+
+### Running locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Building for Android
+### Building for Android
 
 ```bash
 npm run build:mobile
@@ -51,6 +58,10 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 ./gradlew assembleDebug
 ```
 
+## Project status
+
+Active
+
 ## License
 
-This project is licensed under the [MIT License](LICENSE) - © 2026 Piotr Rosiński.
+MIT — see [LICENSE](LICENSE). © 2026 Piotr Rosiński.
