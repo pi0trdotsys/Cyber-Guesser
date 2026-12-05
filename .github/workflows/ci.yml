@@ -13,7 +13,6 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Lint is not run here yet: eslint reports a rules-of-hooks error in src/routes/index.tsx (useHint called inside onKey).
 jobs:
   web:
     name: Build
@@ -28,5 +27,8 @@ jobs:
           bun-version: 1.4.5
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Lint
+        run: |
+          bun run lint
       - name: Build
         run: bun run build

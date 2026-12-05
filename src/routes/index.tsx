@@ -123,7 +123,7 @@ function Game() {
     setPhase("playing");
   }
 
-  function useHint() {
+  function handleHint() {
     if (hintShown || picked !== null) return;
     setHintShown(true);
     setScore((s) => Math.max(0, s - HINT_COST));
@@ -145,12 +145,15 @@ function Game() {
           sound.play("pick");
           lockAnswer(n - 1);
         } else if (e.key.toLowerCase() === "h") {
-          useHint();
+          handleHint();
         }
       } else if (phase === "result" && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         next();
-      } else if ((phase === "intro" || phase === "gameover") && (e.key === "Enter" || e.key === " ")) {
+      } else if (
+        (phase === "intro" || phase === "gameover") &&
+        (e.key === "Enter" || e.key === " ")
+      ) {
         e.preventDefault();
         start();
       } else if (phase === "gameover" && e.key.toLowerCase() === "r") {
@@ -172,9 +175,14 @@ function Game() {
 
   return (
     <main className="relative min-h-screen overflow-hidden">
-      <a href="#main-content" className="skip-link focus-neon">Skip to main content</a>
+      <a href="#main-content" className="skip-link focus-neon">
+        Skip to main content
+      </a>
       <BackgroundFX />
-      <div id="main-content" className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col px-4 py-6 sm:px-6">
+      <div
+        id="main-content"
+        className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col px-4 py-6 sm:px-6"
+      >
         <Header
           score={score}
           streak={streak}
@@ -197,8 +205,11 @@ function Game() {
             hintShown={hintShown}
             round={round}
             total={deck.length}
-            onPick={(i) => { sound.play("pick"); lockAnswer(i); }}
-            onHint={useHint}
+            onPick={(i) => {
+              sound.play("pick");
+              lockAnswer(i);
+            }}
+            onHint={handleHint}
             onNext={next}
           />
         )}
@@ -209,9 +220,7 @@ function Game() {
           cyber_guesser
         </footer>
       </div>
-      {confirmExit && (
-        <ConfirmExit onCancel={() => setConfirmExit(false)} onConfirm={exitToMenu} />
-      )}
+      {confirmExit && <ConfirmExit onCancel={() => setConfirmExit(false)} onConfirm={exitToMenu} />}
     </main>
   );
 }
@@ -228,7 +237,25 @@ function BackgroundFX() {
   );
 }
 
-function Header({ score, streak, best, soundEnabled, onToggleSound, inSession, onRestart, onExit }: { score: number; streak: number; best: number; soundEnabled: boolean; onToggleSound: () => void; inSession: boolean; onRestart: () => void; onExit: () => void }) {
+function Header({
+  score,
+  streak,
+  best,
+  soundEnabled,
+  onToggleSound,
+  inSession,
+  onRestart,
+  onExit,
+}: {
+  score: number;
+  streak: number;
+  best: number;
+  soundEnabled: boolean;
+  onToggleSound: () => void;
+  inSession: boolean;
+  onRestart: () => void;
+  onExit: () => void;
+}) {
   return (
     <header className="mb-6 flex items-center justify-between gap-3 border-b border-border/60 pb-4">
       <h1 className="font-display text-base font-black sm:text-2xl">
@@ -248,14 +275,28 @@ function Header({ score, streak, best, soundEnabled, onToggleSound, inSession, o
             ariaPressed={soundEnabled}
             tone="cyan"
           >
-            {soundEnabled ? <Volume2 size={16} strokeWidth={2} /> : <VolumeX size={16} strokeWidth={2} />}
+            {soundEnabled ? (
+              <Volume2 size={16} strokeWidth={2} />
+            ) : (
+              <VolumeX size={16} strokeWidth={2} />
+            )}
           </IconBtn>
           {inSession && (
             <>
-              <IconBtn onClick={onRestart} ariaLabel="Restart session (R)" title="Restart (R)" tone="green">
+              <IconBtn
+                onClick={onRestart}
+                ariaLabel="Restart session (R)"
+                title="Restart (R)"
+                tone="green"
+              >
                 <RotateCcw size={16} strokeWidth={2} />
               </IconBtn>
-              <IconBtn onClick={onExit} ariaLabel="Exit to main menu (Esc)" title="Exit (Esc)" tone="pink">
+              <IconBtn
+                onClick={onExit}
+                ariaLabel="Exit to main menu (Esc)"
+                title="Exit (Esc)"
+                tone="pink"
+              >
                 <X size={16} strokeWidth={2} />
               </IconBtn>
             </>
@@ -267,15 +308,26 @@ function Header({ score, streak, best, soundEnabled, onToggleSound, inSession, o
 }
 
 function IconBtn({
-  children, onClick, ariaLabel, title, ariaPressed, tone = "cyan",
+  children,
+  onClick,
+  ariaLabel,
+  title,
+  ariaPressed,
+  tone = "cyan",
 }: {
-  children: React.ReactNode; onClick: () => void; ariaLabel: string; title: string;
-  ariaPressed?: boolean; tone?: "cyan" | "green" | "pink";
+  children: React.ReactNode;
+  onClick: () => void;
+  ariaLabel: string;
+  title: string;
+  ariaPressed?: boolean;
+  tone?: "cyan" | "green" | "pink";
 }) {
   const hover =
-    tone === "green" ? "hover:border-neon hover:text-neon hover:shadow-neon"
-    : tone === "pink" ? "hover:border-[var(--neon-pink)] hover:text-neon-pink hover:shadow-pink"
-    : "hover:border-[var(--neon-cyan)] hover:text-neon-cyan";
+    tone === "green"
+      ? "hover:border-neon hover:text-neon hover:shadow-neon"
+      : tone === "pink"
+        ? "hover:border-[var(--neon-pink)] hover:text-neon-pink hover:shadow-pink"
+        : "hover:border-[var(--neon-cyan)] hover:text-neon-cyan";
   return (
     <button
       type="button"
@@ -290,7 +342,17 @@ function IconBtn({
   );
 }
 
-function Stat({ label, value, color, hideOnMobile }: { label: string; value: number | string; color: string; hideOnMobile?: boolean }) {
+function Stat({
+  label,
+  value,
+  color,
+  hideOnMobile,
+}: {
+  label: string;
+  value: number | string;
+  color: string;
+  hideOnMobile?: boolean;
+}) {
   return (
     <div className={`flex flex-col items-end ${hideOnMobile ? "hidden sm:flex" : ""}`}>
       <span className="text-[10px] uppercase tracking-widest text-muted-foreground">{label}</span>
@@ -302,7 +364,10 @@ function Stat({ label, value, color, hideOnMobile }: { label: string; value: num
 function ConfirmExit({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Enter") { e.preventDefault(); onConfirm(); }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        onConfirm();
+      }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -351,9 +416,7 @@ function Intro({ onStart, best }: { onStart: () => void; best: number }) {
         <br />
         <span className="text-foreground">THE CODE.</span>
       </h2>
-      <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-        Read. Predict. Beat the timer.
-      </p>
+      <p className="mt-4 max-w-sm text-sm text-muted-foreground">Read. Predict. Beat the timer.</p>
 
       <div className="mt-10 grid w-full max-w-md grid-cols-3 gap-3 text-xs">
         <Card label="ROUNDS" value={String(TOTAL_ROUNDS)} />
@@ -382,11 +445,27 @@ function Card({ label, value }: { label: string; value: string }) {
 }
 
 function GameBoard({
-  snippet, phase, time, picked, hintShown, round, total, onPick, onHint, onNext,
+  snippet,
+  phase,
+  time,
+  picked,
+  hintShown,
+  round,
+  total,
+  onPick,
+  onHint,
+  onNext,
 }: {
-  snippet: Snippet; phase: Phase; time: number; picked: number | null; hintShown: boolean;
-  round: number; total: number;
-  onPick: (i: number) => void; onHint: () => void; onNext: () => void;
+  snippet: Snippet;
+  phase: Phase;
+  time: number;
+  picked: number | null;
+  hintShown: boolean;
+  round: number;
+  total: number;
+  onPick: (i: number) => void;
+  onHint: () => void;
+  onNext: () => void;
 }) {
   const correct = picked !== null && picked === snippet.answer;
   const timeColor = time > 15 ? "text-neon" : time > 7 ? "text-neon-cyan" : "text-destructive";
@@ -401,7 +480,10 @@ function GameBoard({
           <Badge>{snippet.language}</Badge>
           <Badge tone={snippet.difficulty}>{snippet.difficulty}</Badge>
         </span>
-        <span className={`font-display font-bold ${timeColor}`} aria-label={`Time remaining: ${time} seconds`}>
+        <span
+          className={`font-display font-bold ${timeColor}`}
+          aria-label={`Time remaining: ${time} seconds`}
+        >
           ⏱ {String(time).padStart(2, "0")}s
         </span>
       </div>
@@ -428,12 +510,19 @@ function GameBoard({
       </div>
 
       {hintShown && (
-        <div className="rounded border border-secondary/40 bg-secondary/5 p-3 text-sm text-neon-pink" role="note">
+        <div
+          className="rounded border border-secondary/40 bg-secondary/5 p-3 text-sm text-neon-pink"
+          role="note"
+        >
           ▸ {snippet.hint}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Answer options">
+      <div
+        className="grid grid-cols-1 gap-2 sm:grid-cols-2"
+        role="radiogroup"
+        aria-label="Answer options"
+      >
         {snippet.options.map((opt, i) => {
           const isPicked = picked === i;
           const isAnswer = i === snippet.answer;
@@ -456,7 +545,9 @@ function GameBoard({
               onClick={() => onPick(i)}
               className={`focus-neon rounded border p-3 text-left text-sm transition ${cls}`}
             >
-              <span className="mr-2 font-bold text-muted-foreground">[{String.fromCharCode(65 + i)}]</span>
+              <span className="mr-2 font-bold text-muted-foreground">
+                [{String.fromCharCode(65 + i)}]
+              </span>
               {opt}
             </button>
           );
@@ -464,8 +555,14 @@ function GameBoard({
       </div>
 
       {phase === "result" && (
-        <div role="status" aria-live="assertive" className={`rounded border p-4 ${correct ? "border-neon bg-primary/5" : "border-destructive bg-destructive/5"}`}>
-          <div className={`font-display text-lg font-bold ${correct ? "text-neon" : "text-destructive"}`}>
+        <div
+          role="status"
+          aria-live="assertive"
+          className={`rounded border p-4 ${correct ? "border-neon bg-primary/5" : "border-destructive bg-destructive/5"}`}
+        >
+          <div
+            className={`font-display text-lg font-bold ${correct ? "text-neon" : "text-destructive"}`}
+          >
             {correct ? "✓ CORRECT" : "✗ INCORRECT"}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{snippet.explanation}</p>
@@ -484,35 +581,39 @@ function GameBoard({
 
 function Badge({ children, tone }: { children: React.ReactNode; tone?: string }) {
   const color =
-    tone === "easy" ? "text-neon border-[var(--neon-green)]/50"
-    : tone === "medium" ? "text-neon-cyan border-[var(--neon-cyan)]/50"
-    : tone === "hard" ? "text-neon-pink border-[var(--neon-pink)]/50"
-    : "text-muted-foreground border-border";
+    tone === "easy"
+      ? "text-neon border-[var(--neon-green)]/50"
+      : tone === "medium"
+        ? "text-neon-cyan border-[var(--neon-cyan)]/50"
+        : tone === "hard"
+          ? "text-neon-pink border-[var(--neon-pink)]/50"
+          : "text-muted-foreground border-border";
   return (
-    <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${color}`}>
+    <span
+      className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest ${color}`}
+    >
       {children}
     </span>
   );
 }
 
-
 import { Highlight, themes } from "prism-react-renderer";
 
 const LANG_MAP: Record<string, string> = {
-  "JavaScript": "javascript",
-  "TypeScript": "typescript",
-  "Python": "python",
-  "C": "c",
+  JavaScript: "javascript",
+  TypeScript: "typescript",
+  Python: "python",
+  C: "c",
   "C++": "cpp",
-  "SQL": "sql",
-  "Bash": "bash",
-  "CSS": "css",
-  "HTML": "markup",
-  "Rust": "rust",
-  "Go": "go",
-  "Kotlin": "kotlin",
-  "Assembly": "nasm",
-  "VHDL": "vhdl",
+  SQL: "sql",
+  Bash: "bash",
+  CSS: "css",
+  HTML: "markup",
+  Rust: "rust",
+  Go: "go",
+  Kotlin: "kotlin",
+  Assembly: "nasm",
+  VHDL: "vhdl",
 };
 
 function CodeBlock({ code, language }: { code: string; language: string }) {
@@ -527,7 +628,10 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
       </div>
       <Highlight theme={themes.vsDark} code={code} language={lang}>
         {({ style, tokens, getLineProps, getTokenProps }) => (
-          <pre className="overflow-x-auto p-4 text-xs leading-relaxed sm:text-sm" style={{ ...style, background: "transparent" }}>
+          <pre
+            className="overflow-x-auto p-4 text-xs leading-relaxed sm:text-sm"
+            style={{ ...style, background: "transparent" }}
+          >
             {tokens.map((line, i) => (
               <div key={i} {...getLineProps({ line })} className="flex">
                 <span className="mr-4 inline-block w-6 select-none text-right text-muted-foreground/60">
@@ -547,7 +651,15 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
   );
 }
 
-function GameOver({ score, best, onRestart }: { score: number; best: number; onRestart: () => void }) {
+function GameOver({
+  score,
+  best,
+  onRestart,
+}: {
+  score: number;
+  best: number;
+  onRestart: () => void;
+}) {
   const newBest = score >= best && score > 0;
   return (
     <section className="flex flex-1 flex-col items-center justify-center py-12 text-center">
