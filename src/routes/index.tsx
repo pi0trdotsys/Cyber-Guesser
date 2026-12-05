@@ -123,7 +123,7 @@ function Game() {
     setPhase("playing");
   }
 
-  function useHint() {
+  function handleHint() {
     if (hintShown || picked !== null) return;
     setHintShown(true);
     setScore((s) => Math.max(0, s - HINT_COST));
@@ -145,7 +145,7 @@ function Game() {
           sound.play("pick");
           lockAnswer(n - 1);
         } else if (e.key.toLowerCase() === "h") {
-          useHint();
+          handleHint();
         }
       } else if (phase === "result" && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
@@ -198,7 +198,7 @@ function Game() {
             round={round}
             total={deck.length}
             onPick={(i) => { sound.play("pick"); lockAnswer(i); }}
-            onHint={useHint}
+            onHint={handleHint}
             onNext={next}
           />
         )}
