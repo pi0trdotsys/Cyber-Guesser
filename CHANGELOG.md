@@ -1,0 +1,22 @@
+# Changelog
+
+All notable changes to the Android app. The newest version is at the top.
+
+## [1.1.0] - 2026-12-24
+
+- **Updates from inside the app.** Cyber Guesser checks GitHub for a new version when you open it (at most every 6 hours), lists everything that changed since your version and installs it with one tap. Your best score stays.
+- **What's new.** After an update the app shows once what changed. The same list is always available from the version number on the start screen.
+- Libraries updated to versions without known security problems.
+
+## [0.1.0-beta] - 2026-05-31
+
+First public beta. Android shows it as version 1.0.
+
+- 120+ code snippet questions across 11 languages: JavaScript, TypeScript, Python, C, C++, SQL, Bash, CSS, HTML, Assembly and VHDL.
+- Syntax highlighting.
+- 30-second timer with a streak multiplier.
+- Hints for 50 points.
+- Dark cyberpunk interface.
+
+[1.1.0]: https://github.com/pi0trdotsys/Cyber-Guesser/compare/v0.1.0-beta...v1.1.0
+[0.1.0-beta]: https://github.com/pi0trdotsys/Cyber-Guesser/releases/tag/v0.1.0-beta

@@ -26,6 +26,7 @@ Each round shows you a real code snippet. Pick the correct answer before time ru
 - **3 difficulty levels** - Easy, Medium, Hard
 - **120+ questions** across 11 languages
 - Languages covered: JavaScript · TypeScript · Python · C · C++ · SQL · Bash · CSS · HTML · Assembly · VHDL
+- **Android updates from inside the app** - it finds a new release by itself, lists every change since your version and installs it with one tap
 
 ## Tech stack
 
@@ -38,7 +39,9 @@ Each round shows you a real code snippet. Pick the correct answer before time ru
 
 ## Getting started
 
-An Android debug APK is attached to the [releases page](https://github.com/pi0trdotsys/Cyber-Guesser/releases) (`v0.1.0-beta`).
+The Android APK is attached to the [latest release](https://github.com/pi0trdotsys/Cyber-Guesser/releases/latest). On the phone the app is called **Byte Buster**.
+
+From version 1.1.0 the app updates itself. It checks GitHub for a new release when you open it (at most every 6 hours) and offers it on the start screen, never during a game. The version number under the Start button opens the updates and the change history. All changes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### Running locally
 
