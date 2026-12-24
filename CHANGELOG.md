@@ -2,6 +2,10 @@
 
 All notable changes to the Android app. The newest version is at the top.
 
+## [Unreleased]
+
+- **Polish.** The whole game is available in Polish: every question, answer, hint and explanation, and all screens. A phone or browser set to Polish gets Polish, every other one gets English. You can choose the language on the start screen. The code and the output of programs stay as they are, and your best score stays.
+
 ## [1.1.0] - 2026-12-24
 
 - **Updates from inside the app.** Cyber Guesser checks GitHub for a new version when you open it (at most every 6 hours), lists everything that changed since your version and installs it with one tap. Your best score stays.
