@@ -51,7 +51,6 @@ npm run dev
 
 ```bash
 npm run build:mobile
-cp dist/mobile/index.mobile.html dist/mobile/index.html
 npx cap sync android
 cd android
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
