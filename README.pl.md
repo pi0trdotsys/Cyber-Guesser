@@ -20,13 +20,14 @@
 Gra ma siedem rund. W każdej widzisz krótki kawałek prawdziwego kodu i cztery odpowiedzi, a na wybór właściwej masz 30 sekund. Za szybkość
 i za serię poprawnych odpowiedzi dostajesz więcej punktów, a po każdym pytaniu gra wyjaśnia odpowiedź.
 
-Cyber Guesser to aplikacja na Androida, która działa też w przeglądarce. Na telefonie nazywa się **Byte Buster**. Gra jest po angielsku.
+Cyber Guesser to aplikacja na Androida, która działa też w przeglądarce. Na telefonie nazywa się **Byte Buster**. Gra jest po polsku
+i po angielsku.
 
 ## Zrzuty ekranu
 
 | Start | Pytanie z podpowiedzią | Wyjaśnienie odpowiedzi | Koniec gry |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/start.png" width="205" alt="Ekran startowy: Decode the code, siedem rund, 30 sekund, najlepszy wynik 1850, przycisk Start i numer wersji, który otwiera aktualizacje"> | <img src="docs/screenshots/question.png" width="205" alt="Runda 4 z 7: trudne pytanie o funkcję w Pythonie, otwarta podpowiedź, cztery odpowiedzi i 23 sekundy do końca"> | <img src="docs/screenshots/correct.png" width="205" alt="Runda 5 z 7: poprawna odpowiedź na pytanie o pętlę w C podświetlona na zielono, a pod nią wyjaśnienie"> | <img src="docs/screenshots/game-over.png" width="205" alt="Koniec gry: wynik 3206 oznaczony jako nowy rekord i przycisk Play again"> |
+| <img src="docs/screenshots/pl/start.png" width="205" alt="Ekran startowy: Rozszyfruj kod, siedem rund, 30 sekund, rekord 1850, przycisk Start, wybór języka i numer wersji, który otwiera aktualizacje"> | <img src="docs/screenshots/pl/question.png" width="205" alt="Runda 4 z 7: trudne pytanie o funkcję w Pythonie, otwarta podpowiedź, cztery odpowiedzi i 23 sekundy do końca"> | <img src="docs/screenshots/pl/correct.png" width="205" alt="Runda 5 z 7: poprawna odpowiedź na pytanie o pętlę w C podświetlona na zielono, a pod nią wyjaśnienie"> | <img src="docs/screenshots/pl/game-over.png" width="205" alt="Koniec gry: wynik 2620 oznaczony jako nowy rekord i przycisk Zagraj ponownie"> |
 
 ## Funkcje
 
@@ -38,6 +39,7 @@ Cyber Guesser to aplikacja na Androida, która działa też w przeglądarce. Na 
 - **Podpowiedzi**: jedna do każdego pytania, za 50 punktów.
 - **Wyjaśnienie po każdej odpowiedzi**: dzięki temu czegoś uczą także te błędne.
 - **Kod jak w edytorze**: z numerami wierszy i kolorami właściwymi dla języka.
+- **Po polsku i po angielsku**: język jest taki jak w telefonie lub przeglądarce, a zmienisz go na ekranie startowym.
 - **Zapamiętany rekord i ustawienie dźwięku**: oba zostają na Twoim urządzeniu.
 - **Aktualizacje z wnętrza aplikacji**: sama znajduje nową wersję i instaluje ją za Twoją zgodą, zobacz [Aktualizacja](#aktualizacja).
 
@@ -56,7 +58,7 @@ Aby zagrać w przeglądarce, uruchom grę [ze źródeł](#budowanie-ze-źródeł
 ### Aktualizacja
 
 Od wersji 1.1.0 aplikacja aktualizuje się sama. Po otwarciu, najwyżej co 6 godzin, pyta GitHuba o nowe wersje. Aktualizację proponuje na
-ekranie startowym, nigdy w trakcie gry, razem z listą wszystkich zmian od Twojej wersji, a instaluje ją, gdy dotkniesz **Update**. Rekord
+ekranie startowym, nigdy w trakcie gry, razem z listą wszystkich zmian od Twojej wersji, a instaluje ją, gdy dotkniesz **Zaktualizuj**. Rekord
 zostaje.
 
 Numer wersji pod przyciskiem Start otwiera aktualizacje i historię zmian. Beta 0.1.0 nie umie się aktualizować, więc następną wersję trzeba
@@ -131,6 +133,8 @@ o zgodę, żeby Byte Buster mógł instalować aplikacje.
 
 ```
 src/data/snippets.ts            pytania (więcej w new_snippets.ts)
+src/data/snippets.pl.ts         te same pytania po polsku
+src/lib/i18n.ts                 pozostałe napisy w obu językach
 src/routes/index.tsx            cała gra
 src/hooks/use-sound.ts          dźwięki
 src/components/app-update.tsx   okno aktualizacji, tylko Android (część natywna: android/…/update/)
@@ -139,7 +143,7 @@ android/                        natywny projekt Androida
 ```
 
 Aby dodać pytanie, skopiuj wpis w jednym z plików w [`src/data`](src/data): kod, pytanie, cztery odpowiedzi, numer właściwej liczony od
-zera, podpowiedź i wyjaśnienie.
+zera, podpowiedź i wyjaśnienie. Polskie napisy dopisz w `src/data/snippets.pl.ts`; `bun test` nie przejdzie, gdy czegoś brakuje.
 
 **Wydania.** Podnieś `versionName` i `versionCode`, dopisz wersję do [`CHANGELOG.md`](CHANGELOG.md) i uruchom workflow
 [Release](.github/workflows/release.yml). Potrzebuje on klucza, którym podpisano v0.1.0-beta, w sekretach Actions, a zatrzymuje się, gdy
@@ -147,7 +151,7 @@ wersja nie ma listy zmian albo klucz jest inny.
 
 ## Status projektu
 
-Rozwijany. Pytania i interfejs są tylko po angielsku.
+Rozwijany.
 
 ## Licencja
 

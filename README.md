@@ -20,13 +20,14 @@
 A game is seven rounds long. Each round shows a short piece of real code and four answers, and you have 30 seconds to pick the right one.
 Fast answers and an unbroken run of correct ones score more, and after every question the game explains the answer.
 
-Cyber Guesser is an Android app and also runs in a browser. On the phone it is called **Byte Buster**. The game is in English.
+Cyber Guesser is an Android app and also runs in a browser. On the phone it is called **Byte Buster**. The game is in English and
+Polish.
 
 ## Screenshots
 
 | Start | Question with a hint | Answer explained | End of the game |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/start.png" width="205" alt="Start screen: Decode the code, seven rounds, 30 seconds, best score 1850, the Start button and the version number that opens updates"> | <img src="docs/screenshots/question.png" width="205" alt="Round 4 of 7: a hard question about a Python function, an open hint, four answers and 23 seconds left"> | <img src="docs/screenshots/correct.png" width="205" alt="Round 5 of 7: a correct answer about a loop in C highlighted in green, with an explanation below"> | <img src="docs/screenshots/game-over.png" width="205" alt="Complete: a score of 3206 marked as a new best, and the Play again button"> |
+| <img src="docs/screenshots/start.png" width="205" alt="Start screen: Decode the code, seven rounds, 30 seconds, best score 1850, the Start button, the language switch and the version number that opens updates"> | <img src="docs/screenshots/question.png" width="205" alt="Round 4 of 7: a hard question about a Python function, an open hint, four answers and 23 seconds left"> | <img src="docs/screenshots/correct.png" width="205" alt="Round 5 of 7: a correct answer about a loop in C highlighted in green, with an explanation below"> | <img src="docs/screenshots/game-over.png" width="205" alt="Complete: a score of 2620 marked as a new best, and the Play again button"> |
 
 ## Features
 
@@ -38,6 +39,7 @@ Cyber Guesser is an Android app and also runs in a browser. On the phone it is c
 - **Hints**: one for every question, for 50 points.
 - **An explanation after every answer**: so you learn something from the wrong ones too.
 - **Code that reads like in an editor**: line numbers and colours for each language.
+- **English and Polish**: the game follows your phone or browser, and you can switch the language on the start screen.
 - **Best score and sound setting remembered**: both are kept on your device.
 - **Updates from inside the app**: it finds a new version by itself and installs it after you agree, see [Update](#update).
 
@@ -131,6 +133,8 @@ install apps.
 
 ```
 src/data/snippets.ts            the questions (more in new_snippets.ts)
+src/data/snippets.pl.ts         the same questions in Polish
+src/lib/i18n.ts                 all other texts in both languages
 src/routes/index.tsx            the whole game
 src/hooks/use-sound.ts          sounds
 src/components/app-update.tsx   update window, Android only (native part: android/…/update/)
@@ -139,7 +143,8 @@ android/                        native Android project
 ```
 
 To add a question, copy an entry in one of the files in [`src/data`](src/data): the code, the question, four answers, the number of the
-right one counted from zero, a hint and an explanation.
+right one counted from zero, a hint and an explanation. Add the Polish texts to
+`src/data/snippets.pl.ts`; `bun test` fails when one is missing.
 
 **Releases.** Raise `versionName` and `versionCode`, add the version to [`CHANGELOG.md`](CHANGELOG.md) and run the
 [Release](.github/workflows/release.yml) workflow. It needs the signing key of v0.1.0-beta in the repository's Actions secrets, and stops
@@ -147,7 +152,7 @@ when the version has no list of changes or the key is different.
 
 ## Project status
 
-Active. The questions and the interface are only in English.
+Active.
 
 ## License
 
