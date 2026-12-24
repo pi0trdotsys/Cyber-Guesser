@@ -7,6 +7,8 @@ All notable changes to the Android app. The newest version is at the top.
 - **New splash screen.** Code braces type themselves, a question mark drops in, and the NullPointer Studio logo is below.
 - The strips above and below the game have its background colour. On newer phones they were grey.
 - The system bars keep their light icons when the phone is in light mode, so they stay readable on the dark game.
+- **Polish.** The whole game is available in Polish: every question, answer, hint and explanation, and all screens. A phone or browser set to Polish gets Polish, every other one gets English. You can choose the language on the start screen. The code and the output of programs stay as they are, and your best score stays.
+- **Notification about a new version.** Once a day the app checks in the background and sends a notification with the changes and an "Update" button. The switch is in the "Updates" section.
 
 ## [1.1.0] - 2026-12-24
 

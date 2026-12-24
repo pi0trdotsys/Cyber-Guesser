@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Volume2, VolumeX, RotateCcw, X } from "lucide-react";
 import { ALL_SNIPPETS, type Snippet } from "@/data/snippets";
 import { useSound } from "@/hooks/use-sound";
+import { localizeSnippet, useLang, type LangChoice, type Texts } from "@/lib/i18n";
 import { useAppUpdate } from "@/lib/app-update";
 import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
 import { StudioBadge } from "@/components/studio-badge";
@@ -38,6 +39,7 @@ function Game() {
   const [hintShown, setHintShown] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
   const sound = useSound();
+  const { t, lang, choice, choose } = useLang();
 
   const current = deck[round];
 
@@ -182,7 +184,7 @@ function Game() {
   return (
     <main className="relative min-h-screen overflow-hidden">
       <a href="#main-content" className="skip-link focus-neon">
-        Skip to main content
+        {t.skip}
       </a>
       <BackgroundFX />
       <div
@@ -190,6 +192,7 @@ function Game() {
         className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col px-4 py-6 sm:px-6"
       >
         <Header
+          t={t}
           score={score}
           streak={streak}
           best={best}
@@ -200,11 +203,21 @@ function Game() {
           onExit={requestExit}
         />
 
-        {phase === "intro" && <Intro onStart={start} best={best} />}
+        {phase === "intro" && (
+          <Intro
+            t={t}
+            polish={lang === "pl"}
+            choice={choice}
+            onChoose={choose}
+            onStart={start}
+            best={best}
+          />
+        )}
 
         {phase !== "intro" && phase !== "gameover" && current && (
           <GameBoard
-            snippet={current}
+            t={t}
+            snippet={localizeSnippet(current, lang)}
             phase={phase}
             time={time}
             picked={picked}
@@ -220,7 +233,9 @@ function Game() {
           />
         )}
 
-        {phase === "gameover" && <GameOver score={score} best={best} onRestart={start} />}
+        {phase === "gameover" && <GameOver t={t} score={score} best={best} onRestart={start} />}
+        {/* Outside the start screen it opens only after a press on the notification. */}
+        {phase !== "intro" && <AppUpdateDialog polish={polish} quiet />}
 
         <footer className="mt-auto pt-8 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
           cyber_guesser
@@ -229,7 +244,9 @@ function Game() {
           )}
         </footer>
       </div>
-      {confirmExit && <ConfirmExit onCancel={() => setConfirmExit(false)} onConfirm={exitToMenu} />}
+      {confirmExit && (
+        <ConfirmExit t={t} onCancel={() => setConfirmExit(false)} onConfirm={exitToMenu} />
+      )}
     </main>
   );
 }
@@ -247,6 +264,7 @@ function BackgroundFX() {
 }
 
 function Header({
+  t,
   score,
   streak,
   best,
@@ -256,6 +274,7 @@ function Header({
   onRestart,
   onExit,
 }: {
+  t: Texts;
   score: number;
   streak: number;
   best: number;
@@ -273,14 +292,19 @@ function Header({
         <span className="text-neon-pink">GUESSER</span>
       </h1>
       <div className="flex items-center gap-2 text-xs sm:gap-4 sm:text-sm">
-        <Stat label="SCORE" value={score} color="text-neon" />
-        <Stat label="STREAK" value={`x${streak}`} color="text-neon-pink" hideOnMobile={inSession} />
-        <Stat label="BEST" value={best} color="text-neon-cyan" hideOnMobile />
+        <Stat label={t.score} value={score} color="text-neon" />
+        <Stat
+          label={t.streak}
+          value={`x${streak}`}
+          color="text-neon-pink"
+          hideOnMobile={inSession}
+        />
+        <Stat label={t.best} value={best} color="text-neon-cyan" hideOnMobile />
         <div className="flex items-center gap-1.5">
           <IconBtn
             onClick={onToggleSound}
-            ariaLabel={soundEnabled ? "Mute sound effects (M)" : "Unmute sound effects (M)"}
-            title="Toggle sound (M)"
+            ariaLabel={soundEnabled ? t.mute : t.unmute}
+            title={t.toggleSound}
             ariaPressed={soundEnabled}
             tone="cyan"
           >
@@ -294,18 +318,13 @@ function Header({
             <>
               <IconBtn
                 onClick={onRestart}
-                ariaLabel="Restart session (R)"
-                title="Restart (R)"
+                ariaLabel={t.restartLabel}
+                title={t.restart}
                 tone="green"
               >
                 <RotateCcw size={16} strokeWidth={2} />
               </IconBtn>
-              <IconBtn
-                onClick={onExit}
-                ariaLabel="Exit to main menu (Esc)"
-                title="Exit (Esc)"
-                tone="pink"
-              >
+              <IconBtn onClick={onExit} ariaLabel={t.exitLabel} title={t.exit} tone="pink">
                 <X size={16} strokeWidth={2} />
               </IconBtn>
             </>
@@ -370,7 +389,15 @@ function Stat({
   );
 }
 
-function ConfirmExit({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
+function ConfirmExit({
+  t,
+  onCancel,
+  onConfirm,
+}: {
+  t: Texts;
+  onCancel: () => void;
+  onConfirm: () => void;
+}) {
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Enter") {
@@ -394,22 +421,22 @@ function ConfirmExit({ onCancel, onConfirm }: { onCancel: () => void; onConfirm:
         className="w-full max-w-sm rounded-md border border-[var(--neon-pink)]/60 bg-card/95 p-6 text-center"
       >
         <h3 id="confirm-exit-title" className="font-display text-lg font-bold text-neon-pink">
-          Exit session?
+          {t.exitTitle}
         </h3>
-        <p className="mt-2 text-sm text-muted-foreground">Your current run will be lost.</p>
+        <p className="mt-2 text-sm text-muted-foreground">{t.exitText}</p>
         <div className="mt-5 flex gap-2">
           <button
             onClick={onCancel}
             autoFocus
             className="focus-neon flex-1 rounded border border-border/60 px-4 py-2 text-sm font-bold uppercase tracking-wider text-foreground transition hover:border-neon hover:text-neon"
           >
-            Cancel
+            {t.cancel}
           </button>
           <button
             onClick={onConfirm}
             className="focus-neon flex-1 rounded border border-[var(--neon-pink)]/70 px-4 py-2 text-sm font-bold uppercase tracking-wider text-neon-pink transition hover:bg-secondary hover:text-secondary-foreground"
           >
-            Exit
+            {t.exitConfirm}
           </button>
         </div>
       </div>
@@ -417,20 +444,34 @@ function ConfirmExit({ onCancel, onConfirm }: { onCancel: () => void; onConfirm:
   );
 }
 
-function Intro({ onStart, best }: { onStart: () => void; best: number }) {
+function Intro({
+  t,
+  polish,
+  choice,
+  onChoose,
+  onStart,
+  best,
+}: {
+  t: Texts;
+  polish: boolean;
+  choice: LangChoice;
+  onChoose: (choice: LangChoice) => void;
+  onStart: () => void;
+  best: number;
+}) {
   return (
     <section className="flex flex-1 flex-col items-center justify-center py-12 text-center">
       <h2 className="font-display text-4xl font-black leading-tight sm:text-6xl">
-        <span className="text-neon">DECODE</span>
+        <span className="text-neon">{t.heroTop}</span>
         <br />
-        <span className="text-foreground">THE CODE.</span>
+        <span className="text-foreground">{t.heroBottom}</span>
       </h2>
-      <p className="mt-4 max-w-sm text-sm text-muted-foreground">Read. Predict. Beat the timer.</p>
+      <p className="mt-4 max-w-sm text-sm text-muted-foreground">{t.tagline}</p>
 
       <div className="mt-10 grid w-full max-w-md grid-cols-3 gap-3 text-xs">
-        <Card label="ROUNDS" value={String(TOTAL_ROUNDS)} />
-        <Card label="TIMER" value={`${ROUND_TIME}s`} />
-        <Card label="BEST" value={String(best)} />
+        <Card label={t.rounds} value={String(TOTAL_ROUNDS)} />
+        <Card label={t.timer} value={`${ROUND_TIME}s`} />
+        <Card label={t.best} value={String(best)} />
       </div>
 
       <button
@@ -438,11 +479,51 @@ function Intro({ onStart, best }: { onStart: () => void; best: number }) {
         autoFocus
         className="focus-neon group relative mt-10 overflow-hidden rounded-md border border-neon bg-transparent px-10 py-4 font-display text-lg font-bold uppercase tracking-widest text-neon transition hover:bg-primary hover:text-primary-foreground"
       >
-        <span className="relative z-10">▶ Start</span>
+        <span className="relative z-10">▶ {t.start}</span>
       </button>
 
-      <AppVersion />
+      <LanguagePicker t={t} choice={choice} onChoose={onChoose} />
+      <AppVersion t={t} polish={polish} />
     </section>
+  );
+}
+
+function LanguagePicker({
+  t,
+  choice,
+  onChoose,
+}: {
+  t: Texts;
+  choice: LangChoice;
+  onChoose: (choice: LangChoice) => void;
+}) {
+  const options: [LangChoice, string][] = [
+    ["system", t.system],
+    ["pl", "Polski"],
+    ["en", "English"],
+  ];
+  return (
+    <div
+      data-updates
+      role="group"
+      aria-label={t.language}
+      className="mt-8 flex flex-wrap justify-center gap-1 rounded border border-border/60 bg-card/40 p-1"
+    >
+      {options.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          lang={value === "system" ? undefined : value}
+          aria-pressed={choice === value}
+          onClick={() => onChoose(value)}
+          className={`focus-neon min-h-11 rounded px-4 text-xs transition ${
+            choice === value ? "bg-primary/15 text-neon" : "text-muted-foreground hover:text-neon"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
   );
 }
 
@@ -450,8 +531,8 @@ function Intro({ onStart, best }: { onStart: () => void; best: number }) {
  * The version number of the Android app. A tap opens the updates and the change history. A new version is
  * offered here only, never during a game. On the web there is nothing to show.
  */
-function AppVersion() {
-  const { state } = useAppUpdate(false);
+function AppVersion({ t, polish }: { t: Texts; polish: boolean }) {
+  const { state } = useAppUpdate(polish);
   const [open, setOpen] = useState(false);
   if (!state) return null;
   return (
@@ -464,14 +545,14 @@ function AppVersion() {
           state.version ? "text-neon" : "text-muted-foreground"
         }`}
       >
-        v{state.installed} · {state.version ? `new version ${state.version}` : "updates"}
+        v{state.installed} · {state.version ? `${t.newVersion} ${state.version}` : t.updates}
       </button>
       {open && (
         <div className="w-full text-left">
-          <AppUpdateCard polish={false} />
+          <AppUpdateCard polish={polish} />
         </div>
       )}
-      <AppUpdateDialog polish={false} />
+      <AppUpdateDialog polish={polish} />
     </div>
   );
 }
@@ -486,6 +567,7 @@ function Card({ label, value }: { label: string; value: string }) {
 }
 
 function GameBoard({
+  t,
   snippet,
   phase,
   time,
@@ -497,6 +579,7 @@ function GameBoard({
   onHint,
   onNext,
 }: {
+  t: Texts;
   snippet: Snippet;
   phase: Phase;
   time: number;
@@ -515,16 +598,13 @@ function GameBoard({
     <section className="flex flex-1 flex-col gap-4" aria-live="polite">
       <div className="flex items-center justify-between text-xs">
         <span className="text-muted-foreground">
-          ROUND <span className="text-foreground">{round + 1}</span>/{total}
+          {t.round} <span className="text-foreground">{round + 1}</span>/{total}
         </span>
         <span className="flex items-center gap-2">
           <Badge>{snippet.language}</Badge>
-          <Badge tone={snippet.difficulty}>{snippet.difficulty}</Badge>
+          <Badge tone={snippet.difficulty}>{t[snippet.difficulty]}</Badge>
         </span>
-        <span
-          className={`font-display font-bold ${timeColor}`}
-          aria-label={`Time remaining: ${time} seconds`}
-        >
+        <span className={`font-display font-bold ${timeColor}`} aria-label={t.timeLeft(time)}>
           ⏱ {String(time).padStart(2, "0")}s
         </span>
       </div>
@@ -543,10 +623,10 @@ function GameBoard({
         <button
           onClick={onHint}
           disabled={hintShown || picked !== null}
-          aria-label={`Reveal hint, costs ${HINT_COST} points (H)`}
+          aria-label={t.hintLabel(HINT_COST)}
           className="focus-neon shrink-0 rounded border border-secondary/50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-neon-pink transition hover:bg-secondary/10 disabled:opacity-30"
         >
-          ? hint -{HINT_COST}
+          ? {t.hint} -{HINT_COST}
         </button>
       </div>
 
@@ -562,7 +642,7 @@ function GameBoard({
       <div
         className="grid grid-cols-1 gap-2 sm:grid-cols-2"
         role="radiogroup"
-        aria-label="Answer options"
+        aria-label={t.answers}
       >
         {snippet.options.map((opt, i) => {
           const isPicked = picked === i;
@@ -581,7 +661,7 @@ function GameBoard({
               type="button"
               role="radio"
               aria-checked={isPicked}
-              aria-label={`Option ${i + 1}: ${opt}${reveal && isAnswer ? " (correct)" : ""}`}
+              aria-label={t.answer(String.fromCharCode(65 + i), opt, reveal && isAnswer)}
               disabled={picked !== null}
               onClick={() => onPick(i)}
               className={`focus-neon rounded border p-3 text-left text-sm transition ${cls}`}
@@ -604,7 +684,7 @@ function GameBoard({
           <div
             className={`font-display text-lg font-bold ${correct ? "text-neon" : "text-destructive"}`}
           >
-            {correct ? "✓ CORRECT" : "✗ INCORRECT"}
+            {correct ? `✓ ${t.correct}` : `✗ ${t.incorrect}`}
           </div>
           <p className="mt-1 text-sm text-muted-foreground">{snippet.explanation}</p>
           <button
@@ -612,7 +692,7 @@ function GameBoard({
             autoFocus
             className="focus-neon mt-3 rounded border border-neon bg-primary/10 px-6 py-2 font-display text-sm font-bold uppercase tracking-wider text-neon transition hover:bg-primary hover:text-primary-foreground"
           >
-            {round + 1 >= total ? "Finish ▸" : "Next ▸"}
+            {round + 1 >= total ? t.finish : t.next} ▸
           </button>
         </div>
       )}
@@ -693,10 +773,12 @@ function CodeBlock({ code, language }: { code: string; language: string }) {
 }
 
 function GameOver({
+  t,
   score,
   best,
   onRestart,
 }: {
+  t: Texts;
   score: number;
   best: number;
   onRestart: () => void;
@@ -705,15 +787,17 @@ function GameOver({
   return (
     <section className="flex flex-1 flex-col items-center justify-center py-12 text-center">
       <h2 className="font-display text-5xl font-black sm:text-6xl">
-        <span className="text-foreground">COMPLETE</span>
+        <span className="text-foreground">{t.complete}</span>
       </h2>
 
       <div className="mt-8 rounded-md border border-neon/60 bg-card/60 px-12 py-6 backdrop-blur">
-        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">score</div>
+        <div className="text-[10px] uppercase tracking-widest text-muted-foreground">
+          {t.finalScore}
+        </div>
         <div className="font-display text-6xl font-black text-neon">{score}</div>
         {newBest && (
           <div className="mt-2 text-xs font-bold uppercase tracking-widest text-neon-pink">
-            ⚡ new best
+            ⚡ {t.newBest}
           </div>
         )}
       </div>
@@ -724,7 +808,7 @@ function GameOver({
         className="focus-neon mt-10 rounded-md border bg-transparent px-10 py-4 font-display text-lg font-bold uppercase tracking-widest text-neon-pink transition hover:bg-secondary hover:text-secondary-foreground"
         style={{ borderColor: "var(--neon-pink)" }}
       >
-        ▶ Play again
+        ▶ {t.again}
       </button>
     </section>
   );
