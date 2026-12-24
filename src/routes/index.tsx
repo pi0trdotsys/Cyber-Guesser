@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from "react";
 import { Volume2, VolumeX, RotateCcw, X } from "lucide-react";
 import { ALL_SNIPPETS, type Snippet } from "@/data/snippets";
 import { useSound } from "@/hooks/use-sound";
+import { useAppUpdate } from "@/lib/app-update";
+import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
 
 export const Route = createFileRoute("/")({
   component: Game,
@@ -133,8 +135,11 @@ function Game() {
   // Keyboard shortcuts: 1-4 select option, H = hint, Enter = next, M = mute
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement)?.tagName;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA") return;
+      // On the start screen the update controls and their dialog keep their own keys.
+      if (phase === "intro" && target?.closest?.('[data-updates], [role="dialog"]')) return;
       if (e.key.toLowerCase() === "m") {
         sound.toggle();
         return;
@@ -431,7 +436,39 @@ function Intro({ onStart, best }: { onStart: () => void; best: number }) {
       >
         <span className="relative z-10">▶ Start</span>
       </button>
+
+      <AppVersion />
     </section>
+  );
+}
+
+/**
+ * The version number of the Android app. A tap opens the updates and the change history. A new version is
+ * offered here only, never during a game. On the web there is nothing to show.
+ */
+function AppVersion() {
+  const { state } = useAppUpdate(false);
+  const [open, setOpen] = useState(false);
+  if (!state) return null;
+  return (
+    <div data-updates className="mt-8 flex w-full max-w-md flex-col items-center gap-3">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className={`focus-neon rounded px-4 py-3 text-xs uppercase tracking-widest transition hover:text-neon ${
+          state.version ? "text-neon" : "text-muted-foreground"
+        }`}
+      >
+        v{state.installed} · {state.version ? `new version ${state.version}` : "updates"}
+      </button>
+      {open && (
+        <div className="w-full text-left">
+          <AppUpdateCard polish={false} />
+        </div>
+      )}
+      <AppUpdateDialog polish={false} />
+    </div>
   );
 }
 
