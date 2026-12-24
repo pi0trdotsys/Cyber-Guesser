@@ -5,6 +5,7 @@ import { ALL_SNIPPETS, type Snippet } from "@/data/snippets";
 import { useSound } from "@/hooks/use-sound";
 import { useAppUpdate } from "@/lib/app-update";
 import { AppUpdateCard, AppUpdateDialog } from "@/components/app-update";
+import { StudioBadge } from "@/components/studio-badge";
 
 export const Route = createFileRoute("/")({
   component: Game,
@@ -223,6 +224,9 @@ function Game() {
 
         <footer className="mt-auto pt-8 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
           cyber_guesser
+          {phase === "intro" && (
+            <StudioBadge className="normal-case tracking-normal text-muted-foreground" />
+          )}
         </footer>
       </div>
       {confirmExit && <ConfirmExit onCancel={() => setConfirmExit(false)} onConfirm={exitToMenu} />}

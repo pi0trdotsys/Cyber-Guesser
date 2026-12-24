@@ -2,6 +2,12 @@
 
 All notable changes to the Android app. The newest version is at the top.
 
+## [1.2.0] - unreleased
+
+- **New splash screen.** Code braces type themselves, a question mark drops in, and the NullPointer Studio logo is below.
+- The strips above and below the game have its background colour. On newer phones they were grey.
+- The system bars keep their light icons when the phone is in light mode, so they stay readable on the dark game.
+
 ## [1.1.0] - 2026-12-24
 
 - **Updates from inside the app.** Cyber Guesser checks GitHub for a new version when you open it (at most every 6 hours), lists everything that changed since your version and installs it with one tap. Your best score stays.
@@ -18,5 +24,6 @@ First public beta. Android shows it as version 1.0.
 - Hints for 50 points.
 - Dark cyberpunk interface.
 
+[1.2.0]: https://github.com/pi0trdotsys/Cyber-Guesser/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/pi0trdotsys/Cyber-Guesser/compare/v0.1.0-beta...v1.1.0
 [0.1.0-beta]: https://github.com/pi0trdotsys/Cyber-Guesser/releases/tag/v0.1.0-beta
