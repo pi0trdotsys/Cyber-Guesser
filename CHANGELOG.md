@@ -6,6 +6,7 @@ All notable changes to the Android app. The newest version is at the top.
 
 - **New splash screen.** Code braces type themselves, a question mark drops in, and the NullPointer Studio logo is below.
 - The strips above and below the game have its background colour. On newer phones they were grey.
+- The system bars keep their light icons when the phone is in light mode, so they stay readable on the dark game.
 
 ## [1.1.0] - 2026-12-24
 
