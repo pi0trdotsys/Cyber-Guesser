@@ -60,6 +60,8 @@ export JAVA_HOME=$(/usr/libexec/java_home -v 21)
 ./gradlew assembleDebug
 ```
 
+To publish a version, raise `versionName` and `versionCode`, add its section to [`CHANGELOG.md`](CHANGELOG.md) and run the [Release](.github/workflows/release.yml) workflow. It needs the signing key of v0.1.0-beta in the repository's Actions secrets and refuses a version without a list of changes or with a different key.
+
 ## Project status
 
 Active
