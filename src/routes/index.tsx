@@ -144,6 +144,14 @@ function Game() {
         sound.toggle();
         return;
       }
+      // The exit dialog covers the game: its buttons handle Enter and Space themselves.
+      if (confirmExit) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setConfirmExit(false);
+        }
+        return;
+      }
       if (phase === "playing" && current && picked === null) {
         const n = Number(e.key);
         if (n >= 1 && n <= current.options.length) {
@@ -169,14 +177,13 @@ function Game() {
         start();
       } else if ((phase === "playing" || phase === "result") && e.key === "Escape") {
         e.preventDefault();
-        if (confirmExit) setConfirmExit(false);
-        else requestExit();
+        requestExit();
       }
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [phase, current, picked, hintShown, confirmExit]);
+  }, [phase, current, picked, hintShown, confirmExit, time, streak]);
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -367,16 +374,6 @@ function Stat({
 }
 
 function ConfirmExit({ onCancel, onConfirm }: { onCancel: () => void; onConfirm: () => void }) {
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        onConfirm();
-      }
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onConfirm]);
   return (
     <div
       role="dialog"
