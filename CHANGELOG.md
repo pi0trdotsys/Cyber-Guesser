@@ -4,6 +4,14 @@ All notable changes to the Android app. The newest version is at the top.
 
 ## [1.2.0] - unreleased
 
+- **Nowy ekran startowy.** Klamry kodu wpisują się same, między nie wpada znak zapytania, a niżej jest logo NullPointer Studio.
+- Paski nad grą i pod nią mają kolor jej tła. Na nowszych telefonach były szare.
+- Ikony na paskach systemu zostają jasne także wtedy, gdy telefon jest w jasnym trybie, więc widać je na ciemnym tle gry.
+- **Po polsku.** Cała gra jest po polsku: wszystkie pytania, odpowiedzi, podpowiedzi i wyjaśnienia oraz wszystkie ekrany. Telefon lub przeglądarka ustawione na polski dostają polski, każde inne angielski. Język możesz wybrać na ekranie startowym. Kod i wyniki programów zostają bez zmian, a Twój najlepszy wynik nie przepada.
+- **Powiadomienie o nowej wersji.** Gra raz na dobę sama sprawdza w tle, czy jest nowa wersja, i wysyła powiadomienie z listą zmian i przyciskiem „Zaktualizuj”. Przełącznik jest w sekcji „Aktualizacje”.
+
+### English
+
 - **New splash screen.** Code braces type themselves, a question mark drops in, and the NullPointer Studio logo is below.
 - The strips above and below the game have its background colour. On newer phones they were grey.
 - The system bars keep their light icons when the phone is in light mode, so they stay readable on the dark game.
