@@ -9,6 +9,7 @@
     "build:dev": "vite build --mode development",
     "build:mobile": "vite build --config vite.config.mobile.ts && cp dist/mobile/index.mobile.html dist/mobile/index.html",
     "preview": "vite preview",
+    "test": "bun test",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

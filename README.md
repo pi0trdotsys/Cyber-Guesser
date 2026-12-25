@@ -20,13 +20,14 @@
 A game is seven rounds long. Each round shows a short piece of real code and four answers, and you have 30 seconds to pick the right one.
 Fast answers and an unbroken run of correct ones score more, and after every question the game explains the answer.
 
-Cyber Guesser is an Android app and also runs in a browser. On the phone it is called **Byte Buster**. The game is in English.
+Cyber Guesser is an Android app and also runs in a browser. On the phone it is called **Byte Buster**. The game is in English and
+Polish.
 
 ## Screenshots
 
 | Start | Question with a hint | Answer explained | End of the game |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/start.png" width="205" alt="Start screen: Decode the code, seven rounds, 30 seconds, best score 1850, the Start button and the version number that opens updates"> | <img src="docs/screenshots/question.png" width="205" alt="Round 4 of 7: a hard question about a Python function, an open hint, four answers and 23 seconds left"> | <img src="docs/screenshots/correct.png" width="205" alt="Round 5 of 7: a correct answer about a loop in C highlighted in green, with an explanation below"> | <img src="docs/screenshots/game-over.png" width="205" alt="Complete: a score of 3206 marked as a new best, and the Play again button"> |
+| <img src="docs/screenshots/start.png" width="205" alt="Start screen: Decode the code, seven rounds, 30 seconds, best score 1850, the Start button, the language switch and the version number that opens updates"> | <img src="docs/screenshots/question.png" width="205" alt="Round 4 of 7: a hard question about a Python function, an open hint, four answers and 23 seconds left"> | <img src="docs/screenshots/correct.png" width="205" alt="Round 5 of 7: a correct answer about a loop in C highlighted in green, with an explanation below"> | <img src="docs/screenshots/game-over.png" width="205" alt="Complete: a score of 2620 marked as a new best, and the Play again button"> |
 
 ## Features
 
@@ -38,6 +39,7 @@ Cyber Guesser is an Android app and also runs in a browser. On the phone it is c
 - **Hints**: one for every question, for 50 points.
 - **An explanation after every answer**: so you learn something from the wrong ones too.
 - **Code that reads like in an editor**: line numbers and colours for each language.
+- **English and Polish**: the game follows your phone or browser, and you can switch the language on the start screen.
 - **Best score and sound setting remembered**: both are kept on your device.
 - **Updates from inside the app**: it finds a new version by itself and installs it after you agree, see [Update](#update).
 
@@ -58,6 +60,9 @@ To play in a browser instead, run the game [from source](#build-from-source).
 From version 1.1.0 the app updates itself. When you open it, at most every 6 hours, it asks GitHub for new versions. It offers an update on
 the start screen, never during a game, with a list of everything that has changed since your version, and installs it after you tap
 **Update**. Your best score stays.
+
+About once a day it also checks in the background, even if you never open it, and sends one notification per version, with the list of
+changes and an **Update** button. A switch in the updates section turns the notifications off.
 
 The version number under the Start button opens the updates and the history of changes. The 0.1.0 beta cannot update itself, so install the
 next version by hand once.
@@ -112,7 +117,7 @@ In a browser the whole game works from the keyboard:
 Cyber Guesser runs on your device and has no accounts, ads or analytics. Your best score and settings are never sent anywhere. The
 [privacy policy](https://pi0trdotsys.github.io/NullPointer-Legal/) names two services that the app may contact:
 
-- **GitHub**, for updates: when you open the app, at most every 6 hours, it asks for the list of published versions. It downloads a new
+- **GitHub**, for updates: when you open the app, at most every 6 hours, and about once a day in the background, it asks for the list of published versions. It downloads a new
   one only after you agree.
 - **Google Fonts**, for two typefaces, JetBrains Mono and Orbitron. The current builds leave this request out and use the fonts of your
   device.
@@ -131,6 +136,8 @@ install apps.
 
 ```
 src/data/snippets.ts            the questions (more in new_snippets.ts)
+src/data/snippets.pl.ts         the same questions in Polish
+src/lib/i18n.ts                 all other texts in both languages
 src/routes/index.tsx            the whole game
 src/hooks/use-sound.ts          sounds
 src/components/app-update.tsx   update window, Android only (native part: android/…/update/)
@@ -139,7 +146,8 @@ android/                        native Android project
 ```
 
 To add a question, copy an entry in one of the files in [`src/data`](src/data): the code, the question, four answers, the number of the
-right one counted from zero, a hint and an explanation.
+right one counted from zero, a hint and an explanation. Add the Polish texts to
+`src/data/snippets.pl.ts`; `bun test` fails when one is missing.
 
 **Releases.** Raise `versionName` and `versionCode`, add the version to [`CHANGELOG.md`](CHANGELOG.md) and run the
 [Release](.github/workflows/release.yml) workflow. It needs the signing key of v0.1.0-beta in the repository's Actions secrets, and stops
@@ -147,7 +155,7 @@ when the version has no list of changes or the key is different.
 
 ## Project status
 
-Active. The questions and the interface are only in English.
+Active.
 
 ## License
 
