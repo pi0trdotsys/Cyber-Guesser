@@ -242,7 +242,7 @@ function Game() {
 
         {phase === "gameover" && <GameOver t={t} score={score} best={best} onRestart={start} />}
         {/* Outside the start screen it opens only after a press on the notification. */}
-        {phase !== "intro" && <AppUpdateDialog polish={polish} quiet />}
+        {phase !== "intro" && <AppUpdateDialog polish={lang === "pl"} quiet />}
 
         <footer className="mt-auto pt-8 text-center text-[10px] uppercase tracking-[0.3em] text-muted-foreground/60">
           cyber_guesser
